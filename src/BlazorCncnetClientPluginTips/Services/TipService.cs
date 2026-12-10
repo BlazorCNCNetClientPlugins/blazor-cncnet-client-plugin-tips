@@ -19,8 +19,13 @@ public sealed class TipContent
 public sealed class TipService
 {
     private readonly string _gameRoot;
+    private readonly TipsText _text;
 
-    public TipService(string gameRoot) => _gameRoot = gameRoot;
+    internal TipService(string gameRoot, TipsText text)
+    {
+        _gameRoot = gameRoot;
+        _text = text;
+    }
 
     public TipContent Load()
     {
@@ -36,9 +41,9 @@ public sealed class TipService
             .Where(text => text.Length > 0)
             .ToList();
 
-        // 按序号查翻译表（Plugin:Tips:Tip.N），未收录时保留原文
+        // 按序号查翻译表（Tip.N），未收录时保留原文
         for (int i = 0; i < items.Count; i++)
-            items[i] = TipsText.T("Tip." + (i + 1), items[i]);
+            items[i] = _text.T("Tip." + (i + 1), items[i]);
 
         return new TipContent(visible ? items : new List<string>(), interval <= 0 ? 5000 : interval);
     }

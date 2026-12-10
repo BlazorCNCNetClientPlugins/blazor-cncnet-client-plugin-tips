@@ -71,9 +71,33 @@ TextList=第一条贴士@第二条贴士@第三条贴士
 
 ## 多语言 / Localization
 
-贴士按序号查找翻译键 `Plugin:Tips:Tip.N`（N 从 1 开始），写在客户端的语言包里：
+插件支持两种放翻译的方式：**插件自带语言包**（推荐，插件可独立分发）和客户端语言包。
 
-Tips are translated by index using `Plugin:Tips:Tip.N` (N starts at 1) inside the client's translation files:
+The plugin supports two places for translations: **plugin-bundled language files** (recommended, keeps the plugin self-contained) and the client translation files.
+
+### 1. 插件自带语言包 / Plugin-bundled language files
+
+```
+Plugins/tips/Translations/
+├─ zh-Hans.ini
+└─ en.ini
+```
+
+```ini
+[Values]
+Tip.1=点击右下角的版本号可以查看更新日志
+Tip.2=如果自动更新失败可以尝试从更新日志顶部的下载链接重新安装
+```
+
+- 语言码按客户端当前语言匹配：`zh-Hans` → `zh` → 父级，最后回退 `en`。/ Locale matching follows the client UI culture, then falls back to `en`.
+- 仓库自带两份模板，默认全部注释，不覆盖任何文案；去掉分号填写即可。/ Two templates ship with the repo; everything is commented out by default.
+- 只有配置了的 `Tip.N` 才生效，未配置的条目自动回退。/ Only configured `Tip.N` entries take effect; others fall back.
+
+### 2. 客户端语言包 / Client translation files
+
+也可以写在客户端的语言包里（多个插件集中管理时更方便）：
+
+You may also put keys in the client's translation files:
 
 ```
 Resources/Translations/zh-Hans/Translation.ini
@@ -92,11 +116,12 @@ Plugin:Tips:Tip.1=Click the version number at the bottom right to view the chang
 Plugin:Tips:Tip.2=If the automatic update fails, try reinstalling from the download link at the top of the changelog.
 ```
 
-查找顺序 / Lookup order:
+### 查找顺序 / Lookup order
 
-1. `Plugin:Tips:Tip.N`
-2. `Plugin:CwUi:Tip.N`（兼容旧的 CW UI 插件翻译 / backward compatible with the old CW UI plugin）
-3. `MainMenu.ini` 中的原文 / raw text from `MainMenu.ini`
+1. `插件目录\Translations\<locale>.ini [Values] Tip.N` / plugin-bundled file
+2. `Resources\Translations\<locale>\Translation.ini` 的 `Plugin:Tips:Tip.N`
+3. `Plugin:CwUi:Tip.N`（兼容旧的 CW UI 插件翻译 / backward compatible with the old CW UI plugin）
+4. `MainMenu.ini` 中的原文 / raw text from `MainMenu.ini`
 
 语言由客户端当前语言决定；缺少翻译键时自动回退，不会报错。
 The active language follows the client. Missing keys simply fall back — no errors.
@@ -192,8 +217,12 @@ blazor-cncnet-client-plugin-tips/
    ├─ tips.js                       # 覆盖层脚本 / overlay script
    ├─ Components/
    │  └─ TipsOverlayHost.razor      # layout.topbar 槽位宿主 / slot host
+   ├─ Translations/                 # 插件自带语言包模板 / bundled locale templates
+   │  ├─ zh-Hans.ini
+   │  └─ en.ini
    └─ Services/
       ├─ TipService.cs              # 读取 MainMenu.ini / reads MainMenu.ini
-      ├─ TipsText.cs                # 翻译查找 / translation lookup
+      ├─ TipLocalizer.cs            # 插件自带语言包 / bundled locale files
+      ├─ TipsText.cs                # 翻译查找链 / translation lookup chain
       └─ IniDocument.cs             # 极简 INI 解析 / minimal INI parser
 ```

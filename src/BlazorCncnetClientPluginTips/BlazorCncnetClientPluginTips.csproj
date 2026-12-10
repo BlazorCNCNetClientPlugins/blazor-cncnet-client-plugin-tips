@@ -37,6 +37,8 @@
     <Content Include="plugin.ini" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="tips.css" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="tips.js" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 插件自带语言包（可选，模板默认全部注释，不覆盖任何文案） -->
+    <Content Include="Translations\*.ini" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

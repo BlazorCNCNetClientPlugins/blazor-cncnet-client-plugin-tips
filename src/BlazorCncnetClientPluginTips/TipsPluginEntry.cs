@@ -20,7 +20,10 @@ public sealed class TipsPluginEntry : ICncNetPlugin
 
     public void RegisterServices(IPluginContext context)
     {
-        context.Services.AddSingleton(new TipService(context.GameRoot));
+        context.Services.AddSingleton(new TipLocalizer(context.PluginDirectory));
+        context.Services.AddSingleton(sp => new TipsText(sp.GetRequiredService<TipLocalizer>()));
+        context.Services.AddSingleton(sp =>
+            new TipService(context.GameRoot, sp.GetRequiredService<TipsText>()));
     }
 
     public void RegisterUi(IPluginUiRegistrar ui)
