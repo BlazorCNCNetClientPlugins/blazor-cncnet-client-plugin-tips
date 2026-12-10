@@ -41,9 +41,9 @@ public sealed class TipService
             .Where(text => text.Length > 0)
             .ToList();
 
-        // 按序号查翻译表（Tip.N），未收录时保留原文
+        // 按序号查翻译表（Plugin:Tips:Tip.N），未收录时保留原文
         for (int i = 0; i < items.Count; i++)
-            items[i] = _text.T("Tip." + (i + 1), items[i]);
+            items[i] = _text.T(i + 1, items[i]);
 
         return new TipContent(visible ? items : new List<string>(), interval <= 0 ? 5000 : interval);
     }

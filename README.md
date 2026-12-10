@@ -85,10 +85,11 @@ Plugins/tips/Translations/
 
 ```ini
 [Values]
-Tip.1=点击右下角的版本号可以查看更新日志
-Tip.2=如果自动更新失败可以尝试从更新日志顶部的下载链接重新安装
+Plugin:Tips:Tip.1=点击右下角的版本号可以查看更新日志
+Plugin:Tips:Tip.2=如果自动更新失败可以尝试从更新日志顶部的下载链接重新安装
 ```
 
+- 键写完整（`Plugin:Tips:Tip.N`），与客户端 `Translation.ini` 一致；宿主启动时会自动合并本文件，插件内部也会直接读取，两条路等价。/ Keys are fully qualified and match `Translation.ini`; the host merges this file on startup and the plugin also reads it directly.
 - 语言码按客户端当前语言匹配：`zh-Hans` → `zh` → 父级，最后回退 `en`。/ Locale matching follows the client UI culture, then falls back to `en`.
 - 仓库自带两份模板，默认全部注释，不覆盖任何文案；去掉分号填写即可。/ Two templates ship with the repo; everything is commented out by default.
 - 只有配置了的 `Tip.N` 才生效，未配置的条目自动回退。/ Only configured `Tip.N` entries take effect; others fall back.
@@ -118,7 +119,7 @@ Plugin:Tips:Tip.2=If the automatic update fails, try reinstalling from the downl
 
 ### 查找顺序 / Lookup order
 
-1. `插件目录\Translations\<locale>.ini [Values] Tip.N` / plugin-bundled file
+1. `插件目录\Translations\<locale>.ini [Values] Plugin:Tips:Tip.N` / plugin-bundled file
 2. `Resources\Translations\<locale>\Translation.ini` 的 `Plugin:Tips:Tip.N`
 3. `Plugin:CwUi:Tip.N`（兼容旧的 CW UI 插件翻译 / backward compatible with the old CW UI plugin）
 4. `MainMenu.ini` 中的原文 / raw text from `MainMenu.ini`
@@ -150,6 +151,10 @@ $src = "src/BlazorCncnetClientPluginTips/bin/Release/net10.0"
 $dst = "F:\path\to\game\Plugins\tips"
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 Copy-Item "$src\TipsPlugin.dll","$src\plugin.ini","$src\tips.css","$src\tips.js" $dst -Force
+# 插件自带语言包（可选；没有自定义翻译时可跳过）
+if (Test-Path "$src\Translations") {
+  Copy-Item "$src\Translations" $dst -Recurse -Force
+}
 # 然后在 Resources\ClientDefinitions.ini 的 [Plugins] 加一行：tips=Plugins/tips
 ```
 

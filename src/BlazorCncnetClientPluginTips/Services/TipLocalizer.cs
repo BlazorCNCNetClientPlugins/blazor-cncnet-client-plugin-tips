@@ -6,10 +6,10 @@ namespace TipsPlugin.Services;
 /// 插件自带语言包：读取 <c>插件目录\Translations\&lt;locale&gt;.ini</c>。
 /// 语言码按 <see cref="CultureInfo.CurrentUICulture"/> 依次尝试
 /// （zh-Hans → zh → 父级），最后回退 en。
-/// 文件格式与客户端一致：
+/// 文件格式与客户端一致，键写完整：
 /// <code>
 /// [Values]
-/// Tip.1=...
+/// Plugin:Tips:Tip.1=...
 /// </code>
 /// </summary>
 internal sealed class TipLocalizer
