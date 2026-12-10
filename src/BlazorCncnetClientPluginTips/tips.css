@@ -1,0 +1,53 @@
+/* ── 主菜单小贴士 ───────────────────────────────────────────────
+   右下角贴士条；颜色优先取宿主主题变量，缺省时回退到内置深色值。
+   想改位置/字号/配色，直接改本文件即可（部署后重启客户端生效）。 */
+
+.tp-tips {
+  position: fixed;
+  right: 32px;
+  bottom: 60px;
+  z-index: 30;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: min(560px, 54vw);
+  padding: 10px 18px 11px 15px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: .4px;
+  color: var(--text-2, #b9c6d2);
+  background: var(--tp-bg, linear-gradient(100deg, rgba(26, 34, 43, .90), rgba(10, 15, 21, .84)));
+  border: 1px solid var(--line, rgba(120, 170, 200, .28));
+  border-left: 2px solid var(--cyan, #38e1ff);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(10px);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  animation: tp-tip-in .45s ease-out both;
+  pointer-events: none;
+}
+
+.tp-tips-ic {
+  flex: none;
+  margin-top: 3px;
+  font-size: 9px;
+  color: var(--cyan, #38e1ff);
+}
+
+.tp-tips-tx {
+  word-break: break-word;
+}
+
+@keyframes tp-tip-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 窄屏：贴士改为贴着左右边距 */
+@media (max-width: 900px) {
+  .tp-tips {
+    right: 16px;
+    left: 16px;
+    bottom: 44px;
+    max-width: none;
+  }
+}
